@@ -36,6 +36,17 @@ def test_check_reports_pass_fail_and_not_done():
     assert checks.check("4.1", "nonsense") is False
 
 
+def test_every_exercise_has_a_check():
+    import json
+    import re
+    from pathlib import Path
+
+    for path in Path(checks.ROOT, "lessons").glob("*.ipynb"):
+        source = "".join("".join(c["source"]) for c in json.loads(path.read_text(encoding="utf-8"))["cells"])
+        for key in re.findall(r'checks\.check\("([\d.]+)"', source):
+            assert key in checks.CHECKS, f"{path.name} uses missing check {key}"
+
+
 def test_missing_cookie_cats_is_not_an_error(monkeypatch, tmp_path):
     monkeypatch.setenv("COOKIE_CATS_PATH", str(tmp_path / "missing.csv"))
     assert checks.load_cookie_cats() is None
