@@ -24,6 +24,8 @@ An **A/B test** shows the current version (control) to one random group and a ne
 - To detect a lift from 10% to 11.5% you need 6,690 users per group. For half that lift you need 25,946.
 - Run whole weeks.
 
+![Users per group against the effect to detect](images/sample_size.png)
+
 ## 3. Check the data ([notebook](solutions/03_validity_checks.ipynb))
 - Remove duplicate users.
 - Test for **sample ratio mismatch**: are the groups as large as the split promised? In our broken dataset, 9,990 against 9,327 (p = 0.000002) exposed lost mobile users.
@@ -33,6 +35,8 @@ An **A/B test** shows the current version (control) to one random group and a ne
 - A **p-value** is the chance of a difference at least this large if there were no real effect. It is not the chance that the change works.
 - A **95% confidence interval** gives the plausible size of the effect.
 - Our checkout: +1.5 points, interval +0.7 to +2.4, p = 0.0006. Clearly better than nothing, not clearly better than the +1 point target.
+
+![Conversion lift and confidence interval](images/checkout_result.png)
 
 ## 5. Money metrics ([notebook](solutions/05_revenue_per_user.ipynb))
 - Average over every user, including those who bought nothing.
@@ -45,8 +49,12 @@ An **A/B test** shows the current version (control) to one random group and a ne
 | Many metrics | 10 tests give a 40% chance of a false positive | Correct for it, for example with Bonferroni |
 | Segment digging | Small slices give unstable results | Treat them as ideas to test next |
 
+![False positive rate rising with daily looks](images/peeking.png)
+
 ## 7. A real experiment ([notebook](solutions/07_capstone_cookie_cats.ipynb), [memo](reports/cookie_cats_memo.md))
 The mobile game Cookie Cats moved its first gate from level 30 to 40. 7-day retention fell from 19.02% to 18.20% (p = 0.0016). **Decision: keep level 30.**
+
+![Retention differences with confidence intervals](images/cookie_cats_retention.png)
 
 Lessons from real data: one player can have 49,854 rounds, most players never reach the feature being tested, and you must not filter on behaviour the change itself can affect.
 
