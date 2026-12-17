@@ -121,6 +121,10 @@ def _same(expected):
 
 # key: (comparison, hint shown when wrong)
 CHECKS = {
+    "0.1": (_same(lambda: "b"), "Think about what could differ between the groups if people chose, or were chosen, some other way."),
+    "0.2": (_same(lambda: "c"), "If luck alone often gives a gap this big, can a gap this big prove anything on its own?"),
+    "0.3": (_same(lambda: "b"), "Compare the grey and blue histograms in experiment 3."),
+    "0.4": (_same(lambda: "b"), "Were the two groups alike in every way except the homepage?"),
     "1.1": (_same(lambda: "b"), "H0 is the 'nothing changed' statement. It is about the whole population, not the sample."),
     "1.2": (_same(lambda: "c"), "Pick the metric the change is meant to move, measured per randomized unit."),
     "1.3": (_same(lambda: "a"), "A guardrail is something you must not damage while improving the primary metric."),

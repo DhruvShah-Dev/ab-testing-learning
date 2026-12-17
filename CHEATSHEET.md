@@ -1,6 +1,6 @@
-# A/B testing: what this project teaches
+# A/B testing cheat sheet
 
-A short guide for people new to A/B testing. Each section links to a notebook with the code and results.
+A one-page review of everything the course covers. It's best read **after** the lessons, or before an interview. Each section links to a notebook with the code and results. Unfamiliar word? See the [glossary](GLOSSARY.md). Completely new? Start with [Lesson 0](lessons/00_what_is_ab_testing.ipynb).
 
 An **A/B test** shows the current version (control) to one random group and a new version (treatment) to another. Because chance alone decides who is in which group, a difference larger than chance explains can be credited to the change.
 
